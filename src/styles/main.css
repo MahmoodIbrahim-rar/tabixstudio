@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+  html[lang="ar"] {
+    font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  }
+  body {
+    overflow-x: clip;
+    background: #F5F5F8;
+    color: #151624;
+  }
+  .serif-accent {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  html[lang="ar"] .serif-accent {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    color: #5555D9;
+  }
+  .dark-sec .serif-accent,
+  html[lang="ar"] .dark-sec .serif-accent {
+    color: #A9A8F2;
+  }
+}
+
+/* Safe header scroll margin for anchor jumps */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Authentic CSS iPhone 15 Device Frame */
+.iphone15 {
+  position: relative;
+  border-radius: 36px;
+  padding: 7px;
+  background: linear-gradient(145deg, #3D4057 0%, #151624 45%, #272A3D 100%);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.iphone15::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -3px;
+  top: 58px;
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: #4A4D66;
+  box-shadow: 0 32px 0 #4A4D66;
+}
+.iphone15::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  top: 76px;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: #4A4D66;
+}
+.iphone15-screen {
+  border-radius: 29px;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 9 / 19;
+}
+.dynamic-island {
+  width: 50px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0A0B12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-end: 4px;
+}
+.dynamic-island i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #232746;
+  display: block;
+}
+
+/* Subtle wireframe overlay inside Craft preview */
+.wireframe-grid {
+  background-image:
+    linear-gradient(to right, rgba(85, 85, 217, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 85, 217, 0.14) 1px, transparent 1px);
+  background-size: 16.66% 100%, 100% 25%;
+}
+
+/* Smooth FAQ transition */
+.faq-panel[hidden] {
+  display: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
